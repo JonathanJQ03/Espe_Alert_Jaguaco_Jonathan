@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESPE-Alert - Centro de Control</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+  <header>
+    <h1>🚨 ESPE-ALERT — Centro de Control</h1>
+    <span>Sistema de Alertas en Tiempo Real</span>
+  </header>
+
+  <div class="container">
+
+    <div class="emit-panel">
+      <h2>Emitir Alerta</h2>
+      <div class="form-row">
+        <select id="alert-type">
+          <option value="CRITICA">Crítica</option>
+          <option value="PRECAUCION">Precaución</option>
+          <option value="INFORMATIVA">Informativa</option>
+        </select>
+        <input type="text" id="alert-msg" placeholder="Descripción de la alerta..." />
+        <button onclick="emitirAlerta()">EMITIR</button>
+      </div>
+    </div>
+
+    <!-- Lista de alertas -->
+    <div class="alerts-panel">
+      <h2>📋 Alertas Recibidas</h2>
+      <ul id="alert-list"></ul>
+    </div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+<script src = "/js/dashboard.js"></script>
+
+</body>
+</html>

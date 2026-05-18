@@ -1,0 +1,309 @@
+/* ESPE-Alert Dashboard - Temática de Emergencia */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 100%);
+  color: #ffffff;
+  font-family: 'Segoe UI', 'Courier New', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* HEADER - Barra de Control */
+header {
+  background: linear-gradient(to right, #1a0000, #2d0000);
+  border-bottom: 3px solid #cc0000;
+  border-bottom: 3px solid #cc0000;
+  box-shadow: 0 4px 15px rgba(204, 0, 0, 0.3);
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 {
+  color: #ff3333;
+  font-size: 24px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px rgba(255, 51, 51, 0.5);
+  font-weight: bold;
+}
+
+header span {
+  color: #ffcc00;
+  font-size: 13px;
+  text-shadow: 0 0 5px rgba(255, 204, 0, 0.3);
+  letter-spacing: 1px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+  padding: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* PANEL DE EMISIÓN */
+.emit-panel {
+  background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+  border: 2px solid #333;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 32px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5),
+              inset 0 0 10px rgba(204, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.emit-panel:hover {
+  border-color: #cc0000;
+  box-shadow: 0 8px 20px rgba(204, 0, 0, 0.2),
+              inset 0 0 15px rgba(204, 0, 0, 0.15);
+}
+
+.emit-panel h2 {
+  color: #ffcc00;
+  margin-bottom: 20px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(255, 204, 0, 0.3);
+  border-bottom: 2px solid #ffcc00;
+  padding-bottom: 10px;
+}
+
+/* FORMULARIO */
+.form-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+select,
+input[type="text"] {
+  background: #0a0a0a;
+  border: 2px solid #444;
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  font-family: 'Courier New', monospace;
+}
+
+select:focus,
+input[type="text"]:focus {
+  outline: none;
+  border-color: #cc0000;
+  box-shadow: 0 0 10px rgba(204, 0, 0, 0.3);
+  background: #1a0a0a;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* BOTONES */
+button {
+  background: linear-gradient(135deg, #cc0000, #ff2222);
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(204, 0, 0, 0.3);
+}
+
+button:hover {
+  background: linear-gradient(135deg, #ff2222, #ff4444);
+  box-shadow: 0 6px 20px rgba(255, 34, 34, 0.5);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(204, 0, 0, 0.3);
+}
+
+/* PANEL DE ALERTAS */
+.alerts-panel {
+  background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+  border: 2px solid #333;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.alerts-panel h2 {
+  color: #ffcc00;
+  margin-bottom: 20px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(255, 204, 0, 0.3);
+  border-bottom: 2px solid #ffcc00;
+  padding-bottom: 10px;
+}
+
+/* LISTA DE ALERTAS */
+#alert-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alert-item {
+  padding: 16px 18px;
+  border-radius: 8px;
+  border-left: 5px solid;
+  background: #111;
+  animation: fadeIn 0.3s ease;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.alert-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 34, 34, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(255, 34, 34, 0.8);
+  }
+}
+
+/* ALERTA CRÍTICA */
+.alert-item.CRITICA {
+  border-color: #ff2222;
+  background: #1a0000;
+  box-shadow: 0 0 10px rgba(255, 34, 34, 0.2);
+  animation: pulse 2s infinite;
+}
+
+.alert-item.CRITICA .alert-msg {
+  color: #ff4444;
+  font-weight: bold;
+}
+
+/* ALERTA DE PRECAUCIÓN */
+.alert-item.PRECAUCION {
+  border-color: #ffcc00;
+  background: #1a1400;
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.2);
+}
+
+.alert-item.PRECAUCION .alert-msg {
+  color: #ffdd55;
+}
+
+/* ALERTA INFORMATIVA */
+.alert-item.INFORMATIVA {
+  border-color: #888;
+  background: #0d0d0d;
+  box-shadow: 0 0 5px rgba(136, 136, 136, 0.1);
+}
+
+.alert-item.INFORMATIVA .alert-msg {
+  color: #ccc;
+}
+
+/* METADATOS DE ALERTA */
+.alert-meta {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 6px;
+  font-family: 'Courier New', monospace;
+}
+
+.alert-msg {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+/* BADGES */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-left: 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.badge.CRITICA {
+  background: linear-gradient(135deg, #cc0000, #ff2222);
+  color: #fff;
+  box-shadow: 0 0 8px rgba(204, 0, 0, 0.3);
+}
+
+.badge.PRECAUCION {
+  background: linear-gradient(135deg, #ccaa00, #ffdd55);
+  color: #000;
+  box-shadow: 0 0 8px rgba(255, 204, 0, 0.2);
+}
+
+.badge.INFORMATIVA {
+  background: linear-gradient(135deg, #444, #666);
+  color: #fff;
+  box-shadow: 0 0 4px rgba(100, 100, 100, 0.2);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .container {
+    padding: 16px;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+
+  input[type="text"],
+  select,
+  button {
+    width: 100%;
+  }
+
+  header h1 {
+    font-size: 20px;
+  }
+}

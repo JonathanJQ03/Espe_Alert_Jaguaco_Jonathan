@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESPE-Alert - Registro</title>
+  <link rel="stylesheet" href="/css/register.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="logo">
+      <h1>ESPE-ALERT</h1>
+      <span class="subtitle">Sistema de Alertas de Emergencia</span>
+    </div>
+
+    <h1>Identificación de Emisor</h1>
+    
+    <form action="/register" method="POST">
+      <div class="form-group">
+        <label for="username">Nombre del Emisor</label>
+        <input 
+          type="text" 
+          id="username"
+          name="username" 
+          placeholder="Ingresa tu nombre o identificador" 
+          required 
+        />
+      </div>
+      
+      <button type="submit">Ingresar al Centro de Control</button>
+    </form>
+
+    <div class="help-link">
+      <p>¿Necesitas ayuda? <a href="#">Contacta con administración</a></p>
+    </div>
+  </div>
+</body>
+</html>
